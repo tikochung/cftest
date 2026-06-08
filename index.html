@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SurveyJS Demo</title>
+
+<link rel="stylesheet" href="https://unpkg.com/survey-core/survey-core.min.css">
+
+<script src="https://unpkg.com/survey-core/survey.core.min.js"></script>
+<script src="https://unpkg.com/survey-js-ui/survey-js-ui.min.js"></script>
+
+<style>
+body{
+    margin:20px;
+    font-family:Arial,sans-serif;
+}
+
+#surveyElement{
+    max-width:1000px;
+    margin:auto;
+}
+
+.custom-date{
+    padding:8px;
+    width:200px;
+}
+</style>
+</head>
+<body>
+
+<div id="surveyElement"></div>
+
+<script>
+
+Survey.Serializer.addClass(
+    "customdatepicker",
+    [],
+    function(){
+        return new Survey.QuestionTextModel("");
+    },
+    "text"
+);
+
+const surveyJson = {
+    title:"SurveyJS All Controls Demo",
+
+    pages:[
+    {
+        name:"main",
+
+        elements:[
+
+            {
+                type:"text",
+                name:"name",
+                title:"Name"
+            },
+
+            {
+                type:"text",
+                inputType:"email",
+                name:"email",
+                title:"Email"
+            },
+
+            {
+                type:"text",
+                inputType:"tel",
+                name:"phone",
+                title:"Phone"
+            },
+
+            {
+                type:"text",
+                inputType:"password",
+                name:"password",
+                title:"Password"
+            },
+
+            {
+                type:"text",
+                inputType:"date",
+                name:"birthDate",
+                title:"Birth Date"
+            },
+
+            {
+                type:"comment",
+                name:"comment",
+                title:"Comment"
+            },
+
+            {
+                type:"radiogroup",
+                name:"gender",
+                title:"Gender",
+                choices:[
+                    "Male",
+                    "Female",
+                    "Other"
+                ]
+            },
+
+            {
+                type:"checkbox",
+                name:"hobbies",
+                title:"Hobbies",
+                choices:[
+                    "Dance",
+                    "Music",
+                    "Travel",
+                    "Sports"
+                ]
+            },
+
+            {
+                type:"dropdown",
+                name:"country",
+                title:"Country",
+                choices:[
+                    "Singapore",
+                    "Malaysia",
+                    "Thailand",
+                    "Indonesia"
+                ]
+            },
+
+            {
+                type:"tagbox",
+                name:"skills",
+                title:"Skills",
+                choices:[
+                    "JavaScript",
+                    "Python",
+                    "n8n",
+                    "Docker",
+                    "SQL"
+                ]
+            },
+
+            {
+                type:"boolean",
+                name:"newsletter",
+                title:"Subscribe?"
+            },
+
+            {
+                type:"rating",
+                name:"rating",
+                title:"Overall Rating"
+            },
+
+            {
+                type:"ranking",
+                name:"priority",
+                title:"Rank Priorities",
+                choices:[
+                    "Price",
+                    "Speed",
+                    "Support",
+                    "Features"
+                ]
+            },
+
+            {
+                type:"multipletext",
+                name:"contacts",
+                title:"Contacts",
+                items:[
+                    {
+                        name:"email",
+                        title:"Email"
+                    },
+                    {
+                        name:"mobile",
+                        title:"Mobile"
+                    }
+                ]
+            },
+
+            {
+                type:"matrix",
+                name:"matrix",
+                title:"Satisfaction",
+
+                rows:[
+                    "Support",
+                    "Sales",
+                    "Product"
+                ],
+
+                columns:[
+                    "Poor",
+                    "Average",
+                    "Good",
+                    "Excellent"
+                ]
+            },
+
+            {
+                type:"matrixdropdown",
+                name:"productReview",
+
+                rows:[
+                    "Product A",
+                    "Product B"
+                ],
+
+                columns:[
+                    {
+                        name:"score",
+                        title:"Score",
+                        cellType:"dropdown",
+                        choices:[1,2,3,4,5]
+                    },
+
+                    {
+                        name:"remarks",
+                        title:"Remarks",
+                        cellType:"text"
+                    }
+                ]
+            },
+
+            {
+                type:"paneldynamic",
+                name:"employees",
+
+                title:"Employees",
+
+                templateElements:[
+                    {
+                        type:"text",
+                        name:"employeeName",
+                        title:"Employee Name"
+                    },
+
+                    {
+                        type:"dropdown",
+                        name:"department",
+                        choices:[
+                            "IT",
+                            "Finance",
+                            "HR"
+                        ]
+                    }
+                ]
+            },
+
+            {
+                type:"file",
+                name:"attachment",
+                title:"Upload File"
+            },
+
+            {
+                type:"html",
+                html:"<b>Custom HTML Section</b>"
+            },
+
+            {
+                type:"expression",
+                name:"greeting",
+                title:"Preview",
+                expression:"'Hello ' + {name}"
+            }
+
+        ]
+    }]
+};
+
+const survey = new Survey.Model(surveyJson);
+
+survey.onComplete.add(function(sender){
+    console.log(sender.data);
+
+    alert(
+        JSON.stringify(
+            sender.data,
+            null,
+            2
+        )
+    );
+});
+document.addEventListener("DOMContentLoaded", function() {
+    survey.render(document.getElementById("surveyElement"));
+});
+</script>
+
+</body>
+</html>
