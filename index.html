@@ -1,291 +1,2502 @@
-<!DOCTYPE html>
 <html>
-<head>
-<meta charset="UTF-8">
-<title>SurveyJS Demo</title>
-
-<link rel="stylesheet" href="https://unpkg.com/survey-core/survey-core.min.css">
-
-<script src="https://unpkg.com/survey-core/survey.core.min.js"></script>
-<script src="https://unpkg.com/survey-js-ui/survey-js-ui.min.js"></script>
-
-<style>
-body{
-    margin:20px;
-    font-family:Arial,sans-serif;
-}
-
-#surveyElement{
-    max-width:1000px;
-    margin:auto;
-}
-
-.custom-date{
-    padding:8px;
-    width:200px;
-}
-</style>
-</head>
-<body>
-
-<div id="surveyElement"></div>
-
-<script>
-
-Survey.Serializer.addClass(
-    "customdatepicker",
-    [],
-    function(){
-        return new Survey.QuestionTextModel("");
-    },
-    "text"
-);
-
-const surveyJson = {
-    title:"SurveyJS All Controls Demo",
-
-    pages:[
-    {
-        name:"main",
-
-        elements:[
-
-            {
-                type:"text",
-                name:"name",
-                title:"Name"
-            },
-
-            {
-                type:"text",
-                inputType:"email",
-                name:"email",
-                title:"Email"
-            },
-
-            {
-                type:"text",
-                inputType:"tel",
-                name:"phone",
-                title:"Phone"
-            },
-
-            {
-                type:"text",
-                inputType:"password",
-                name:"password",
-                title:"Password"
-            },
-
-            {
-                type:"text",
-                inputType:"date",
-                name:"birthDate",
-                title:"Birth Date"
-            },
-
-            {
-                type:"comment",
-                name:"comment",
-                title:"Comment"
-            },
-
-            {
-                type:"radiogroup",
-                name:"gender",
-                title:"Gender",
-                choices:[
-                    "Male",
-                    "Female",
-                    "Other"
-                ]
-            },
-
-            {
-                type:"checkbox",
-                name:"hobbies",
-                title:"Hobbies",
-                choices:[
-                    "Dance",
-                    "Music",
-                    "Travel",
-                    "Sports"
-                ]
-            },
-
-            {
-                type:"dropdown",
-                name:"country",
-                title:"Country",
-                choices:[
-                    "Singapore",
-                    "Malaysia",
-                    "Thailand",
-                    "Indonesia"
-                ]
-            },
-
-            {
-                type:"tagbox",
-                name:"skills",
-                title:"Skills",
-                choices:[
-                    "JavaScript",
-                    "Python",
-                    "n8n",
-                    "Docker",
-                    "SQL"
-                ]
-            },
-
-            {
-                type:"boolean",
-                name:"newsletter",
-                title:"Subscribe?"
-            },
-
-            {
-                type:"rating",
-                name:"rating",
-                title:"Overall Rating"
-            },
-
-            {
-                type:"ranking",
-                name:"priority",
-                title:"Rank Priorities",
-                choices:[
-                    "Price",
-                    "Speed",
-                    "Support",
-                    "Features"
-                ]
-            },
-
-            {
-                type:"multipletext",
-                name:"contacts",
-                title:"Contacts",
-                items:[
-                    {
-                        name:"email",
-                        title:"Email"
-                    },
-                    {
-                        name:"mobile",
-                        title:"Mobile"
-                    }
-                ]
-            },
-
-            {
-                type:"matrix",
-                name:"matrix",
-                title:"Satisfaction",
-
-                rows:[
-                    "Support",
-                    "Sales",
-                    "Product"
-                ],
-
-                columns:[
-                    "Poor",
-                    "Average",
-                    "Good",
-                    "Excellent"
-                ]
-            },
-
-            {
-                type:"matrixdropdown",
-                name:"productReview",
-
-                rows:[
-                    "Product A",
-                    "Product B"
-                ],
-
-                columns:[
-                    {
-                        name:"score",
-                        title:"Score",
-                        cellType:"dropdown",
-                        choices:[1,2,3,4,5]
-                    },
-
-                    {
-                        name:"remarks",
-                        title:"Remarks",
-                        cellType:"text"
-                    }
-                ]
-            },
-
-            {
-                type:"paneldynamic",
-                name:"employees",
-
-                title:"Employees",
-
-                templateElements:[
-                    {
-                        type:"text",
-                        name:"employeeName",
-                        title:"Employee Name"
-                    },
-
-                    {
-                        type:"dropdown",
-                        name:"department",
-                        choices:[
-                            "IT",
-                            "Finance",
-                            "HR"
-                        ]
-                    }
-                ]
-            },
-
-            {
-                type:"file",
-                name:"attachment",
-                title:"Upload File"
-            },
-
-            {
-                type:"html",
-                html:"<b>Custom HTML Section</b>"
-            },
-
-            {
-                type:"expression",
-                name:"greeting",
-                title:"Preview",
-                expression:"'Hello ' + {name}"
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>🏆 2026 粤港澳大湾区国际艺术体操邀请赛</title>
+        <style>
+            /* cspell:disable-file */
+            /* webkit printing magic: print all background colors */
+            html {
+                -webkit-print-color-adjust: exact;
+            }
+            * {
+                box-sizing: border-box;
+                -webkit-print-color-adjust: exact;
             }
 
-        ]
-    }]
-};
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            @media only screen {
+                body {
+                    margin: 2em auto;
+                    max-width: 900px;
+                    color: rgb(55, 53, 47);
+                }
+            }
 
-const survey = new Survey.Model(surveyJson);
+            body {
+                line-height: 1.5;
+                white-space: pre-wrap;
+            }
 
-survey.onComplete.add(function(sender){
-    console.log(sender.data);
+            a,
+            a.visited {
+                color: inherit;
+                text-decoration: underline;
+            }
 
-    alert(
-        JSON.stringify(
-            sender.data,
-            null,
-            2
-        )
-    );
-});
-document.addEventListener("DOMContentLoaded", function() {
-    survey.render(document.getElementById("surveyElement"));
-});
-</script>
+            .pdf-relative-link-path {
+                font-size: 80%;
+                color: #444;
+            }
 
-</body>
+            h1,
+            h2,
+            h3 {
+                letter-spacing: -0.01em;
+                line-height: 1.2;
+                font-weight: 600;
+                margin-bottom: 0;
+            }
+
+            /* Override strong tags inside headings to maintain consistent weight */
+            h1 strong,
+            h2 strong,
+            h3 strong {
+                font-weight: 600;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-top: 0;
+                margin-bottom: 0.75em;
+            }
+
+            h1 {
+                font-size: 1.875rem;
+                margin-top: 1.875rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+                margin-top: 1.25rem;
+            }
+
+            .source {
+                border: 1px solid #ddd;
+                border-radius: 3px;
+                padding: 1.5em;
+                word-break: break-all;
+            }
+
+            .callout {
+                border-radius: 10px;
+                padding: 1rem;
+            }
+
+            figure {
+                margin: 1.25em 0;
+                page-break-inside: avoid;
+            }
+
+            figcaption {
+                opacity: 0.5;
+                font-size: 85%;
+                margin-top: 0.5em;
+            }
+
+            mark {
+                background-color: transparent;
+            }
+
+            .indented {
+                padding-left: 1.5em;
+            }
+
+            hr {
+                background: transparent;
+                display: block;
+                width: 100%;
+                height: 1px;
+                visibility: visible;
+                border: none;
+                border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+            }
+
+            img {
+                max-width: 100%;
+            }
+
+            @media only print {
+                img {
+                    max-height: 100vh;
+                    object-fit: contain;
+                }
+
+                table.collection-content {
+                    width: 100%;
+                    table-layout: fixed;
+                }
+
+                table.collection-content th,
+                table.collection-content td {
+                    overflow-wrap: anywhere;
+                }
+
+                table.collection-content td > .user,
+                table.collection-content td > time {
+                    white-space: pre-wrap;
+                }
+            }
+
+            @page {
+                margin: 1in;
+            }
+
+            .collection-content-wrapper {
+                overflow-x: auto;
+            }
+
+            @media only print {
+                .collection-content-wrapper {
+                    overflow-x: visible;
+                }
+            }
+
+            .collection-content {
+                font-size: 0.875rem;
+            }
+
+            .collection-content td {
+                white-space: pre-wrap;
+                word-break: break-word;
+            }
+
+            .column-list {
+                display: flex;
+                gap: 46px;
+            }
+
+            .column {
+                min-width: 0;
+                overflow: hidden;
+            }
+
+            .column > *:first-child {
+                margin-top: 0;
+            }
+
+            .table_of_contents-item {
+                display: block;
+                font-size: 0.875rem;
+                line-height: 1.3;
+                padding: 0.125rem;
+            }
+
+            .table_of_contents-indent-1 {
+                margin-left: 1.5rem;
+            }
+
+            .table_of_contents-indent-2 {
+                margin-left: 3rem;
+            }
+
+            .table_of_contents-indent-3 {
+                margin-left: 4.5rem;
+            }
+
+            .table_of_contents-link {
+                text-decoration: none;
+                opacity: 0.7;
+                border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+            }
+
+            table,
+            th,
+            td {
+                border: 1px solid rgba(55, 53, 47, 0.09);
+            }
+
+            table {
+                border-collapse: collapse;
+                border-left: none;
+                border-right: none;
+            }
+
+            th,
+            td {
+                font-weight: normal;
+                padding: 0.25em 0.5em;
+                line-height: 1.5;
+                min-height: 1.5em;
+                text-align: left;
+            }
+
+            th {
+                color: rgba(55, 53, 47, 0.6);
+            }
+
+            ol,
+            ul {
+                margin: 0;
+                margin-block-start: 0.6em;
+                margin-block-end: 0.6em;
+            }
+
+            li > ol:first-child,
+            li > ul:first-child {
+                margin-block-start: 0.6em;
+            }
+
+            ul > li {
+                list-style: disc;
+            }
+
+            ul.to-do-list {
+                padding-inline-start: 0;
+            }
+
+            ul.to-do-list > li {
+                list-style: none;
+            }
+
+            .to-do-children-checked {
+                text-decoration: line-through;
+                opacity: 0.375;
+            }
+
+            ul.toggle > li {
+                list-style: none;
+            }
+
+            ul {
+                padding-inline-start: 1.7em;
+            }
+
+            ul > li {
+                padding-left: 0.1em;
+            }
+
+            ol {
+                padding-inline-start: 1.6em;
+            }
+
+            ol.numbered-list.numbered-list-digits-2 {
+                padding-inline-start: 2em;
+            }
+
+            ol.numbered-list.numbered-list-digits-3plus {
+                padding-inline-start: 2.4em;
+            }
+
+            ol > li {
+                padding-left: 0.2em;
+            }
+
+            .mono ol {
+                padding-inline-start: 2em;
+            }
+
+            .mono ol > li {
+                text-indent: -0.4em;
+            }
+
+            .toggle {
+                padding-inline-start: 0em;
+                list-style-type: none;
+            }
+
+            /* Indent toggle children */
+            .toggle > li > details {
+                padding-left: 1.7em;
+            }
+
+            .toggle > li > details > summary {
+                margin-left: -1.1em;
+            }
+
+            .selected-value {
+                display: inline-block;
+                padding: 0 0.5em;
+                background: rgba(206, 205, 202, 0.5);
+                border-radius: 3px;
+                margin-right: 0.5em;
+                margin-top: 0.3em;
+                margin-bottom: 0.3em;
+                white-space: nowrap;
+            }
+
+            .collection-title {
+                display: inline-block;
+                margin-right: 1em;
+            }
+
+            .page-description {
+                margin-bottom: 2em;
+            }
+
+            .simple-table {
+                margin-top: 1em;
+                font-size: 0.875rem;
+                empty-cells: show;
+            }
+            .simple-table td {
+                height: 29px;
+                min-width: 120px;
+            }
+
+            .simple-table th {
+                height: 29px;
+                min-width: 120px;
+            }
+
+            .simple-table-header-color {
+                background: rgb(247, 246, 243);
+                color: black;
+            }
+            .simple-table-header {
+                font-weight: 500;
+            }
+
+            time {
+                opacity: 0.5;
+            }
+
+            .icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                max-width: 1.2em;
+                max-height: 1.2em;
+                text-decoration: none;
+                vertical-align: text-bottom;
+                margin-right: 0.5em;
+            }
+
+            img.icon {
+                border-radius: 3px;
+            }
+
+            .callout img.notion-static-icon {
+                width: 1em;
+                height: 1em;
+            }
+
+            .callout p {
+                margin: 0;
+            }
+
+            .callout h1,
+            .callout h2,
+            .callout h3 {
+                margin: 0 0 0.6rem;
+            }
+
+            .user-icon {
+                width: 1.5em;
+                height: 1.5em;
+                border-radius: 100%;
+                margin-right: 0.5rem;
+            }
+
+            .user-icon-inner {
+                font-size: 0.8em;
+            }
+
+            .text-icon {
+                border: 1px solid #000;
+                text-align: center;
+            }
+
+            .page-cover-image {
+                display: block;
+                object-fit: cover;
+                width: 100%;
+                max-height: 30vh;
+            }
+
+            .page-header-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .page-header-icon-with-cover {
+                margin-top: -0.72em;
+                margin-left: 0.07em;
+            }
+
+            .page-header-icon img {
+                border-radius: 3px;
+            }
+
+            .link-to-page {
+                margin: 1em 0;
+                padding: 0;
+                border: none;
+                font-weight: 500;
+            }
+
+            p > .user {
+                opacity: 0.5;
+            }
+
+            td > .user,
+            td > time {
+                white-space: nowrap;
+            }
+
+            input[type="checkbox"] {
+                transform: scale(1.5);
+                margin-right: 0.6em;
+                vertical-align: middle;
+            }
+
+            p {
+                margin-top: 0.5em;
+                margin-bottom: 0.5em;
+            }
+
+            .image {
+                border: none;
+                margin: 1.5em 0;
+                padding: 0;
+                border-radius: 0;
+                text-align: center;
+            }
+
+            .code,
+            code {
+                background: rgba(135, 131, 120, 0.15);
+                border-radius: 3px;
+                padding: 0.2em 0.4em;
+                border-radius: 3px;
+                font-size: 85%;
+                tab-size: 2;
+            }
+
+            code {
+                color: #eb5757;
+            }
+
+            .code {
+                padding: 1.5em 1em;
+            }
+
+            .code-wrap {
+                white-space: pre-wrap;
+                word-break: break-all;
+            }
+
+            .code > code {
+                background: none;
+                padding: 0;
+                font-size: 100%;
+                color: inherit;
+            }
+
+            blockquote {
+                font-size: 1em;
+                margin: 1em 0;
+                padding-left: 1em;
+                border-left: 3px solid rgb(55, 53, 47);
+            }
+
+            blockquote.quote-large {
+                font-size: 1.25em;
+            }
+
+            .bookmark {
+                text-decoration: none;
+                max-height: 8em;
+                padding: 0;
+                display: flex;
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .bookmark-title {
+                font-size: 0.85em;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                height: 1.75em;
+                white-space: nowrap;
+            }
+
+            .bookmark-text {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .bookmark-info {
+                flex: 4 1 180px;
+                padding: 12px 14px 14px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .bookmark-image {
+                width: 33%;
+                flex: 1 1 180px;
+                display: block;
+                position: relative;
+                object-fit: cover;
+                border-radius: 1px;
+            }
+
+            .bookmark-description {
+                color: rgba(55, 53, 47, 0.6);
+                font-size: 0.75em;
+                overflow: hidden;
+                max-height: 4.5em;
+                word-break: break-word;
+            }
+
+            .bookmark-href {
+                font-size: 0.75em;
+                margin-top: 0.25em;
+            }
+
+            .sans {
+                font-family:
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI Variable Display",
+                    "Segoe UI",
+                    Helvetica,
+                    "Apple Color Emoji",
+                    "Noto Sans Arabic",
+                    "Noto Sans Hebrew",
+                    Arial,
+                    sans-serif,
+                    "Segoe UI Emoji",
+                    "Segoe UI Symbol";
+            }
+            .code {
+                font-family:
+                    "SFMono-Regular", Menlo, Consolas, "PT Mono",
+                    "Liberation Mono", Courier, monospace;
+            }
+            .serif {
+                font-family: Lyon-Text, Georgia, ui-serif, serif;
+            }
+            .mono {
+                font-family: iawriter-mono, Nitti, Menlo, Courier, monospace;
+            }
+            .pdf .sans {
+                font-family:
+                    Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI Variable Display",
+                    "Segoe UI",
+                    Helvetica,
+                    "Apple Color Emoji",
+                    "Noto Sans Arabic",
+                    "Noto Sans Hebrew",
+                    Arial,
+                    sans-serif,
+                    "Segoe UI Emoji",
+                    "Segoe UI Symbol",
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans CJK JP";
+            }
+            .pdf:lang(zh-CN) .sans {
+                font-family:
+                    Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI Variable Display",
+                    "Segoe UI",
+                    Helvetica,
+                    "Apple Color Emoji",
+                    "Noto Sans Arabic",
+                    "Noto Sans Hebrew",
+                    Arial,
+                    sans-serif,
+                    "Segoe UI Emoji",
+                    "Segoe UI Symbol",
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans CJK SC";
+            }
+            .pdf:lang(zh-TW) .sans {
+                font-family:
+                    Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI Variable Display",
+                    "Segoe UI",
+                    Helvetica,
+                    "Apple Color Emoji",
+                    "Noto Sans Arabic",
+                    "Noto Sans Hebrew",
+                    Arial,
+                    sans-serif,
+                    "Segoe UI Emoji",
+                    "Segoe UI Symbol",
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans CJK TC";
+            }
+            .pdf:lang(ko-KR) .sans {
+                font-family:
+                    Inter,
+                    ui-sans-serif,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI Variable Display",
+                    "Segoe UI",
+                    Helvetica,
+                    "Apple Color Emoji",
+                    "Noto Sans Arabic",
+                    "Noto Sans Hebrew",
+                    Arial,
+                    sans-serif,
+                    "Segoe UI Emoji",
+                    "Segoe UI Symbol",
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans CJK KR";
+            }
+            .pdf .code {
+                font-family:
+                    Source Code Pro,
+                    "SFMono-Regular",
+                    Menlo,
+                    Consolas,
+                    "PT Mono",
+                    "Liberation Mono",
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK JP";
+            }
+            .pdf:lang(zh-CN) .code {
+                font-family:
+                    Source Code Pro,
+                    "SFMono-Regular",
+                    Menlo,
+                    Consolas,
+                    "PT Mono",
+                    "Liberation Mono",
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK SC";
+            }
+            .pdf:lang(zh-TW) .code {
+                font-family:
+                    Source Code Pro,
+                    "SFMono-Regular",
+                    Menlo,
+                    Consolas,
+                    "PT Mono",
+                    "Liberation Mono",
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK TC";
+            }
+            .pdf:lang(ko-KR) .code {
+                font-family:
+                    Source Code Pro,
+                    "SFMono-Regular",
+                    Menlo,
+                    Consolas,
+                    "PT Mono",
+                    "Liberation Mono",
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK KR";
+            }
+            .pdf .serif {
+                font-family:
+                    PT Serif,
+                    Lyon-Text,
+                    Georgia,
+                    ui-serif,
+                    serif,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Serif CJK JP";
+            }
+            .pdf:lang(zh-CN) .serif {
+                font-family:
+                    PT Serif,
+                    Lyon-Text,
+                    Georgia,
+                    ui-serif,
+                    serif,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Serif CJK SC";
+            }
+            .pdf:lang(zh-TW) .serif {
+                font-family:
+                    PT Serif,
+                    Lyon-Text,
+                    Georgia,
+                    ui-serif,
+                    serif,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Serif CJK TC";
+            }
+            .pdf:lang(ko-KR) .serif {
+                font-family:
+                    PT Serif,
+                    Lyon-Text,
+                    Georgia,
+                    ui-serif,
+                    serif,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Serif CJK KR";
+            }
+            .pdf .mono {
+                font-family:
+                    PT Mono,
+                    iawriter-mono,
+                    Nitti,
+                    Menlo,
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK JP";
+            }
+            .pdf:lang(zh-CN) .mono {
+                font-family:
+                    PT Mono,
+                    iawriter-mono,
+                    Nitti,
+                    Menlo,
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK SC";
+            }
+            .pdf:lang(zh-TW) .mono {
+                font-family:
+                    PT Mono,
+                    iawriter-mono,
+                    Nitti,
+                    Menlo,
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK TC";
+            }
+            .pdf:lang(ko-KR) .mono {
+                font-family:
+                    PT Mono,
+                    iawriter-mono,
+                    Nitti,
+                    Menlo,
+                    Courier,
+                    monospace,
+                    "Twemoji",
+                    "Noto Color Emoji",
+                    "Noto Sans Mono CJK KR";
+            }
+            .highlight-default {
+                color: rgba(44, 44, 43, 1);
+            }
+            .highlight-gray {
+                color: rgba(125, 122, 117, 1);
+                fill: rgba(125, 122, 117, 1);
+            }
+            .highlight-brown {
+                color: rgba(159, 118, 90, 1);
+                fill: rgba(159, 118, 90, 1);
+            }
+            .highlight-orange {
+                color: rgba(210, 123, 45, 1);
+                fill: rgba(210, 123, 45, 1);
+            }
+            .highlight-yellow {
+                color: rgba(203, 148, 52, 1);
+                fill: rgba(203, 148, 52, 1);
+            }
+            .highlight-teal {
+                color: rgba(80, 148, 110, 1);
+                fill: rgba(80, 148, 110, 1);
+            }
+            .highlight-blue {
+                color: rgba(56, 125, 201, 1);
+                fill: rgba(56, 125, 201, 1);
+            }
+            .highlight-purple {
+                color: rgba(154, 107, 180, 1);
+                fill: rgba(154, 107, 180, 1);
+            }
+            .highlight-pink {
+                color: rgba(193, 76, 138, 1);
+                fill: rgba(193, 76, 138, 1);
+            }
+            .highlight-red {
+                color: rgba(207, 81, 72, 1);
+                fill: rgba(207, 81, 72, 1);
+            }
+            .highlight-default_background {
+                color: rgba(44, 44, 43, 1);
+            }
+            .highlight-gray_background {
+                background: rgba(42, 28, 0, 0.07);
+            }
+            .highlight-brown_background {
+                background: rgba(139, 46, 0, 0.086);
+            }
+            .highlight-orange_background {
+                background: rgba(224, 101, 1, 0.129);
+            }
+            .highlight-yellow_background {
+                background: rgba(211, 168, 0, 0.137);
+            }
+            .highlight-teal_background {
+                background: rgba(0, 100, 45, 0.09);
+            }
+            .highlight-blue_background {
+                background: rgba(0, 124, 215, 0.094);
+            }
+            .highlight-purple_background {
+                background: rgba(102, 0, 178, 0.078);
+            }
+            .highlight-pink_background {
+                background: rgba(197, 0, 93, 0.086);
+            }
+            .highlight-red_background {
+                background: rgba(223, 22, 0, 0.094);
+            }
+            .block-color-default {
+                color: inherit;
+                fill: inherit;
+            }
+            .block-color-gray {
+                color: rgba(125, 122, 117, 1);
+                fill: rgba(125, 122, 117, 1);
+            }
+            .block-color-brown {
+                color: rgba(159, 118, 90, 1);
+                fill: rgba(159, 118, 90, 1);
+            }
+            .block-color-orange {
+                color: rgba(210, 123, 45, 1);
+                fill: rgba(210, 123, 45, 1);
+            }
+            .block-color-yellow {
+                color: rgba(203, 148, 52, 1);
+                fill: rgba(203, 148, 52, 1);
+            }
+            .block-color-teal {
+                color: rgba(80, 148, 110, 1);
+                fill: rgba(80, 148, 110, 1);
+            }
+            .block-color-blue {
+                color: rgba(56, 125, 201, 1);
+                fill: rgba(56, 125, 201, 1);
+            }
+            .block-color-purple {
+                color: rgba(154, 107, 180, 1);
+                fill: rgba(154, 107, 180, 1);
+            }
+            .block-color-pink {
+                color: rgba(193, 76, 138, 1);
+                fill: rgba(193, 76, 138, 1);
+            }
+            .block-color-red {
+                color: rgba(207, 81, 72, 1);
+                fill: rgba(207, 81, 72, 1);
+            }
+            .block-color-default_background {
+                color: inherit;
+                fill: inherit;
+            }
+            .block-color-gray_background {
+                background: rgba(240, 239, 237, 1);
+            }
+            .block-color-brown_background {
+                background: rgba(245, 237, 233, 1);
+            }
+            .block-color-orange_background {
+                background: rgba(251, 235, 222, 1);
+            }
+            .block-color-yellow_background {
+                background: rgba(249, 243, 220, 1);
+            }
+            .block-color-teal_background {
+                background: rgba(232, 241, 236, 1);
+            }
+            .block-color-blue_background {
+                background: rgba(229, 242, 252, 1);
+            }
+            .block-color-purple_background {
+                background: rgba(243, 235, 249, 1);
+            }
+            .block-color-pink_background {
+                background: rgba(250, 233, 241, 1);
+            }
+            .block-color-red_background {
+                background: rgba(252, 233, 231, 1);
+            }
+            .select-value-color-default {
+                background-color: rgba(42, 28, 0, 0.07);
+            }
+            .select-value-color-gray {
+                background-color: rgba(28, 19, 1, 0.11);
+            }
+            .select-value-color-brown {
+                background-color: rgba(127, 51, 0, 0.156);
+            }
+            .select-value-color-orange {
+                background-color: rgba(196, 88, 0, 0.203);
+            }
+            .select-value-color-yellow {
+                background-color: rgba(209, 156, 0, 0.282);
+            }
+            .select-value-color-green {
+                background-color: rgba(0, 96, 38, 0.156);
+            }
+            .select-value-color-blue {
+                background-color: rgba(0, 118, 217, 0.203);
+            }
+            .select-value-color-purple {
+                background-color: rgba(92, 0, 163, 0.141);
+            }
+            .select-value-color-pink {
+                background-color: rgba(183, 0, 78, 0.152);
+            }
+            .select-value-color-red {
+                background-color: rgba(206, 24, 0, 0.164);
+            }
+
+            .checkbox {
+                display: inline-flex;
+                vertical-align: text-bottom;
+                width: 16;
+                height: 16;
+                background-size: 16px;
+                margin-left: 2px;
+                margin-right: 5px;
+            }
+
+            .checkbox-on {
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+            }
+
+            .checkbox-off {
+                background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+            }
+        </style>
+    </head>
+    <body>
+        <article id="37bfeac1-a409-8012-8921-d4e364867e14" class="page sans">
+            <header>
+                <h1 class="page-title" dir="auto">
+                    🏆 2026 粤港澳大湾区国际艺术体操邀请赛
+                </h1>
+                <p class="page-description" dir="auto"></p>
+            </header>
+            <div class="page-body">
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8073-b416-f4d45126af8f" class="">
+                        (Official Registration Guide)
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-80bd-b4ab-f954318122c5" class="">
+                        💡赛事宗旨
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <p id="37bfeac1-a409-80d7-9f89-c3fd970d8300" class="">
+                        旨在搭建公平公正的专业交流竞技平台，面向全球汇聚艺术体操运动员及爱好者，打破地域局限开展交流竞技。全面推广普及艺术体操项目，整体提升该项运动的综合竞技实力与专业发展水平。
+                    </p>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-80b2-9782-d7eecab38fcb" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <blockquote
+                        id="37bfeac1-a409-80a3-a789-d64d4556328e"
+                        class=""
+                    >
+                        📅 关键时间节点
+                        <div style="display: contents" dir="auto">
+                            <ul
+                                id="37bfeac1-a409-80db-acb4-e9af54609efd"
+                                class="bulleted-list"
+                            >
+                                <li style="list-style-type: disc">
+                                    🗓️ 比赛日期： 2026 年 8 月 21 日 - 23 日
+                                    (周五至周日)
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="display: contents" dir="auto">
+                            <ul
+                                id="37bfeac1-a409-800f-99ea-cb35fd1631dd"
+                                class="bulleted-list"
+                            >
+                                <li style="list-style-type: disc">
+                                    ⏰ 报名时间截止： 2026 年 7 月 15 日
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="display: contents" dir="auto">
+                            <ul
+                                id="37bfeac1-a409-80e1-9358-ee3397c33c62"
+                                class="bulleted-list"
+                            >
+                                <li style="list-style-type: disc">
+                                    📬 交稿截止 (音乐)： 2026 年 8 月 10 日
+                                </li>
+                            </ul>
+                        </div>
+                    </blockquote>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-8022-bd5c-f29a66ba244d" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-803e-a350-c1470b354bf6" class="">
+                        📋 單位基本信息
+                    </h2>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-808d-9d09-d0f1df5c7286"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8052-bab6-faf5ea0b2858">
+                                    <th
+                                        id="~a|X"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        项目类别
+                                    </th>
+                                    <th
+                                        id="uirw"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 356px"
+                                    >
+                                        详细信息
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8033-b90d-d8f9420cb1d9">
+                                    <td id="~a|X" class="">赛事名称</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        2026 粤港澳大湾区国际艺术体操邀请赛
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-801b-8736-f75ca4e5a416">
+                                    <td id="~a|X" class="">指导单位</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        粤港澳大湾区经济文化促进会
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8054-8bd7-f6c045af9561">
+                                    <td id="~a|X" class="">主办单位</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        华商科教集团、Sandra 艺术体操舞蹈学院
+                                        (香港)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80c0-8b59-e4cd6d2c7c3a">
+                                    <td id="~a|X" class="">承办单位</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        广州珊德拉体育发展有限公司
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8036-a030-e9f78f6084c3">
+                                    <td id="~a|X" class="">协办单位</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        广州市精匠职业技能培训学校有限公司
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-808d-9c1d-d0cf7e05b5d0">
+                                    <td id="~a|X" class="">场地提供</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        广州华商学院
+                                        (广州市增城区荔湖街道华商路一号)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80f1-b354-c07299607384">
+                                    <td id="~a|X" class="">器械赞助</td>
+                                    <td id="uirw" class="" style="width: 356px">
+                                        Eleganza HongKong
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-8061-b510-d3c4928a8631" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-809a-8df5-c9732aa97347" class="">
+                        👥 参赛对象与资格
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80db-901e-f274f89837f0"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            🌍 全球开放： 不限粤港澳、内地各省市及海外地区适龄运动员均可报名参赛。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80ce-ae5d-e6c5b021c603"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            ✅ 名额限制： 总计 500 套项目
+                            ，遵循“先报先得”原则，额满即止。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80e5-b81f-e22a3453b43b"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            ⚠️ 身份核验： 报名时须提交有效身份证件/户口本/通行证，不符者取消资格。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-80b7-9628-eeec201b0003" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-80b7-a4d9-e1f27e6099b7" class="">
+                        💎 参赛费用说明 (人民币)
+                    </h2>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-80c0-8d70-f83dca8346b8"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80cd-9f4e-c4c99b569385">
+                                    <th
+                                        id="U?@@"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        项目类型
+                                    </th>
+                                    <th
+                                        id="ZvS&lt;"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 153px"
+                                    >
+                                        基础档 (Base)
+                                    </th>
+                                    <th
+                                        id="pd:j"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 312px"
+                                    >
+                                        尊享档 (Premium)
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80d1-95a3-e3826e461b7b">
+                                    <td id="U?@@" class="">个人项目</td>
+                                    <td
+                                        id="ZvS&lt;"
+                                        class=""
+                                        style="width: 153px"
+                                    >
+                                        首项： ¥899 <br />第二项起：¥380/项
+                                    </td>
+                                    <td id="pd:j" class="" style="width: 312px">
+                                        ¥1999<br />包含基础档全部
+                                        + 香港教练指导 + 赛前半天训练营 (含器械体验/动作指导)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80cb-9409-deaafe4c7b7f">
+                                    <td id="U?@@" class="">
+                                        集体/群舞<br />(5 人以上)
+                                    </td>
+                                    <td
+                                        id="ZvS&lt;"
+                                        class=""
+                                        style="width: 153px"
+                                    >
+                                        首套： ¥1299 <br />后续每套： ¥380
+                                    </td>
+                                    <td id="pd:j" class="" style="width: 312px">
+                                        ¥2599<br />包含基础档全部
+                                        + 教练指导 + 赛前培训
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80be-a099-ff58eeeacf56" class="">
+                        🎁 费用包含内容
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80fd-8715-d92279b283f4"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            基础档： 正式比赛资格、专业裁判评分、比赛证书、纪念礼品。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-806a-b40c-e4d09caca026"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            尊享档：基础档全部内容+香港教练指导+赛前半天训练营(含器械体验及动作指导)
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8025-a273-f8970fd456fb" class="">
+                        💵 可选增值服务 (自愿购买)
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-805d-9f30-ec06251d5207"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            🎥 比赛视频： ¥60/项 (个人单项完整视频)
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-803b-b6a1-e51b3a182b5c"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            📸 精修照片： ¥200/套 (3-5 张电子精修，不含底片)
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-8005-8c76-ccd832c1d0ad"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            🔗 套餐服务： ¥230/人 (含 1 项视频 + 1 套精修)
+                            <div style="display: contents" dir="auto">
+                                <ul
+                                    id="37bfeac1-a409-8002-b230-fe8b053dddda"
+                                    class="bulleted-list"
+                                >
+                                    <li style="list-style-type: circle">
+                                        <em
+                                            >注：由组委会统一安排拍摄制作，不作强制要求。</em
+                                        >
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80e7-a7a0-d5951f74f2f2" class="">
+                        ▶︎其他费用
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80eb-a57d-f522df5128e7"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            保险费：每人50元(不限参赛项目数量),
+                            组委会统一代购人身意外伤害保险。<br />
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-803b-a50f-ea32781d6f9b" class="">
+                        ◎<strong
+                            ><span style="border-bottom: 0.05em solid"
+                                >报名总费用</span
+                            ></strong
+                        >
+                        = 参赛项目费用 + 保险费 + 增值服务费。
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-8099-a31d-ea7291900f9b" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-8068-bfbd-ed0b4c7f8ab5" class="">
+                        📝 报名流程与缴费指南
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8082-8d57-e9bea7301652" class="">
+                        1️⃣ 截止时间
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <p id="37bfeac1-a409-80f3-8c0b-f619ed7f2cf6" class="">
+                        2026 年 7 月 15 日 (逾期不接受补报)
+                    </p>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80f3-995d-ecc1cae7dde0" class="">
+                        2️⃣ 操作流程
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8039-bdaa-e3c7ebc7a88a"
+                        class="numbered-list"
+                        start="1"
+                    >
+                        <li>填表： 填写官方 Excel 电子报名表。</li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8036-a604-cd7433009687"
+                        class="numbered-list"
+                        start="2"
+                    >
+                        <li>转账： 按属地选择对应账户（见下表）。</li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80b9-8061-ee6f16ffccd2"
+                        class="numbered-list"
+                        start="3"
+                    >
+                        <li>
+                            备注格式： <code
+                                >选手姓名 + 参赛项目 + 所属地区
+                                (境内/境外)</code
+                            >
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8068-ba75-f3575c338720"
+                        class="numbered-list"
+                        start="4"
+                    >
+                        <li>
+                            提交凭证： 转账截图 + 电子版报名表 ➔ 发送至微信:
+                            +8613509008801。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80e0-8d30-f8738635a608"
+                        class="numbered-list"
+                        start="5"
+                    >
+                        <li>确认： 组委会核对无误后微信通知，报名生效。</li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80c7-a332-deb705461ced" class="">
+                        🏦 银行账户信息
+                    </h3>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-803d-b0b8-e61b5d5c8c28"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-808c-9283-fb6374fac162">
+                                    <th
+                                        id="A|`r"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        客户类型
+                                    </th>
+                                    <th
+                                        id="L:ac"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 216.2109375px"
+                                    >
+                                        开户名
+                                    </th>
+                                    <th
+                                        id="auwT"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 177.578125px"
+                                    >
+                                        银行账号
+                                    </th>
+                                    <th
+                                        id="oI_}"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        备注/特殊说明
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-809e-95d6-c0ad290c5aad">
+                                    <td id="A|`r" class="">
+                                        境内客户<br />(内地学员/机构)
+                                    </td>
+                                    <td
+                                        id="L:ac"
+                                        class=""
+                                        style="width: 216.2109375px"
+                                    >
+                                        广州珊德拉体育发展有限公司
+                                    </td>
+                                    <td
+                                        id="auwT"
+                                        class=""
+                                        style="width: 177.578125px"
+                                    >
+                                        8110901012001997957
+                                    </td>
+                                    <td id="oI_}" class="">
+                                        无需填写 SWIFT 代码
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80ce-8da1-c1f3a85ad7d2">
+                                    <td id="A|`r" class="">
+                                        境外客户<br />(香港/海外学员,机构必填)
+                                    </td>
+                                    <td
+                                        id="L:ac"
+                                        class=""
+                                        style="width: 216.2109375px"
+                                    >
+                                        Guangzhou Sandela Sports Development
+                                        Co., Ltd.
+                                    </td>
+                                    <td
+                                        id="auwT"
+                                        class=""
+                                        style="width: 177.578125px"
+                                    >
+                                        8110914013802001348
+                                    </td>
+                                    <td id="oI_}" class="">
+                                        必须完整填写跨境资料，否则汇款失败
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-802a-b6da-fd68b5117b84">
+                                    <td id="A|`r" class="">
+                                        <em>SWIFT CODE</em>
+                                    </td>
+                                    <td
+                                        id="L:ac"
+                                        class=""
+                                        style="width: 216.2109375px"
+                                    >
+                                        <em>CIBKCNBJ510</em>
+                                    </td>
+                                    <td
+                                        id="auwT"
+                                        class=""
+                                        style="width: 177.578125px"
+                                    >
+                                        <em>城市 (City)</em>: GUANGZHOU
+                                    </td>
+                                    <td id="oI_}" class="">
+                                        <em>国家 (Country)</em>: CHINA
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <blockquote
+                        id="37bfeac1-a409-8015-bd77-e42378ed23cb"
+                        class=""
+                    >
+                        ⚠️ 重要提示：
+                        <div style="display: contents" dir="auto">
+                            <ol
+                                type="1"
+                                id="37bfeac1-a409-8077-9283-fb65aa7af5c2"
+                                class="numbered-list"
+                                start="1"
+                            >
+                                <li>
+                                    所有参赛方自行核对转账金额，因个人操作失误多缴款项，申请退款需扣除100元行政手
+                                    续费。
+                                </li>
+                            </ol>
+                        </div>
+                        <div style="display: contents" dir="auto">
+                            <ol
+                                type="1"
+                                id="37bfeac1-a409-80a6-9380-d2714386df86"
+                                class="numbered-list"
+                                start="2"
+                            >
+                                <li>
+                                    跨境汇款产生的银行手续费与汇率差额，均由境外参赛方自行承担，组委会不负责汇率补差。
+                                </li>
+                            </ol>
+                        </div>
+                        <div style="display: contents" dir="auto">
+                            <ol
+                                type="1"
+                                id="37bfeac1-a409-80be-8b6e-c7195e0b7266"
+                                class="numbered-list"
+                                start="3"
+                            >
+                                <li>
+                                    缴费成功后，除赛事取消/额满外，所有费用均不予退还。
+                                </li>
+                            </ol>
+                        </div>
+                    </blockquote>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-80c0-9a0d-dd3a573d2657" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-805b-a54e-e220aaa67846" class="">
+                        🎵 音乐提交规范
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80dc-9ccd-ed62487ab393"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            ✅ 截止时间： 2026 年 8 月 10 日
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80b1-b6cf-fef33dbeee47"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            💾 格式要求： 仅接受 MP3 格式
+                            (发送至 <code>info@sandragroup.org</code>)
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80ed-848a-ea08721e9488"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            📌 文件命名标准： <code
+                                >组别出场序_参赛者姓名_项目</code
+                            >
+                            <div style="display: contents" dir="auto">
+                                <ul
+                                    id="37bfeac1-a409-8066-ac9e-fa039c173384"
+                                    class="bulleted-list"
+                                >
+                                    <li style="list-style-type: circle">
+                                        <em>示例：U10_01_李小美_球操</em>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80b2-b8e5-e8efed99d05c"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            ⚠️ 违规后果： 未按要求命名、逾期或格式不符，裁判将直接扣除
+                            0.5 分。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-80d6-8bc6-ecad542deb05" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-80e1-ac90-fddfeed1c539" class="">
+                        🏟️ 组别与项目设置
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <blockquote
+                        id="37bfeac1-a409-805f-b5e9-ca1325b1bc3f"
+                        class=""
+                    >
+                        评分维度：舞蹈风格、结构题材、创作设计、动作技巧、音乐搭配、团队配<br />评分标准： 参照 <em
+                            >2025-2028 年国际艺术体操评分规则</em
+                        > (2025 年 4 月 1 日版本) 执行。
+                    </blockquote>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8097-b233-c027fea783d9" class="">
+                        1. 个人 - 艺术体操
+                    </h3>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-80cf-a8d8-eee0b6a67bd1"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80ce-96de-f5923e162f41">
+                                    <th
+                                        id="zhiT"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        级别
+                                    </th>
+                                    <th
+                                        id="}hOj"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 188.578125px"
+                                    >
+                                        比赛分組
+                                    </th>
+                                    <th
+                                        id="QFP_"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        比赛项目，要求
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8021-b97a-ffc554a18bca">
+                                    <td id="zhiT" class="">新秀级 A</td>
+                                    <td
+                                        id="}hOj"
+                                        class=""
+                                        style="width: 188.578125px"
+                                    >
+                                        U8(2018-2019): 徒手+球操<br />U10(2016-2017):
+                                        徒手+球操<br />U12(2014-2015):
+                                        徒手+球操<br />U13+(2013年或以前): 圈操
+                                    </td>
+                                    <td id="QFP_" class="">
+                                        <strong
+                                            >香港分龄赛规定套路<br
+                                        /></strong>
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8082-b25e-d699339e00c9">
+                                    <td id="zhiT" class="">新秀级 B</td>
+                                    <td
+                                        id="}hOj"
+                                        class=""
+                                        style="width: 188.578125px"
+                                    >
+                                        A 组 (2020及以后)<br />B 组 (2019)<br />C
+                                        组 (2018)<br />D 组 (2017)<br />E 组
+                                        (2016)<br />F 组 (2015) <br />G 组
+                                        (2014)<br />H 组 (2013及以前)
+                                    </td>
+                                    <td id="QFP_" class="">
+                                        <strong>比赛项目：</strong
+                                        ><br />徒手、球操、圈操、带操<br /><strong
+                                            >全能要求：</strong
+                                        ><br />徒手 + 球操。<br />全部难度、时长、艺术分、完成分均遵循2025-2028国际规则
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80f5-bcf6-fdff28173389">
+                                    <td id="zhiT" class="">初级</td>
+                                    <td
+                                        id="}hOj"
+                                        class=""
+                                        style="width: 188.578125px"
+                                    >
+                                        A 组 (2018及以后)<br />B 组
+                                        (2014-2017)<br />C 组 (2013及以前)
+                                    </td>
+                                    <td id="QFP_" class="">
+                                        <strong>比赛项目：</strong
+                                        ><br />徒手、球操、圈操、棒操、带操
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8049-8153-cb6ecc984a34">
+                                    <td id="zhiT" class="">中级/高级</td>
+                                    <td
+                                        id="}hOj"
+                                        class=""
+                                        style="width: 188.578125px"
+                                    >
+                                        A 组 (2018及以后)<br />B 组
+                                        (2011-2017)<br />C 组 (2010及以前)
+                                    </td>
+                                    <td id="QFP_" class="">
+                                        <strong>比赛项目：</strong
+                                        ><br />球操、圈操、棒操、带操<br /><strong
+                                            >规则：</strong
+                                        ><br />AB 组执行少年规则，C
+                                        组执行成年规则
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8086-84cb-f50390609440" class="">
+                        2. 集体项目 - 自选套路
+                    </h3>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-80a3-88b8-cabfb2c90e5f"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8023-82ec-e06c6fe0d7d1">
+                                    <th
+                                        id="gOcx"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        分组
+                                    </th>
+                                    <th
+                                        id="MJ=W"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        年龄
+                                    </th>
+                                    <th
+                                        id="Eb~A"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        比赛项目
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80c7-be11-c6c79cb916af">
+                                    <td id="gOcx" class="">集体A组</td>
+                                    <td id="MJ=W" class="">2015-2020</td>
+                                    <td id="Eb~A" class="">
+                                        五人徒手<br />五人球操
+                                        <br />(执行2025-2028少年规则)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8092-bc56-f160a496e996">
+                                    <td id="gOcx" class="">集体B组</td>
+                                    <td id="MJ=W" class="">年龄不限</td>
+                                    <td id="Eb~A" class="">
+                                        五人圈操<br />五人棒操<br />五人带操<br />(执行2025-2028成年规则)
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-801d-8d0b-f666be5c3ce4"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            <em>注：选手可同时兼报个人与集体项目。</em>
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8023-bfdd-cfdd3719eec0" class="">
+                        3. 艺术体操舞蹈
+                    </h3>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-8060-b48d-ce2a7b88c59c"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80d1-b395-d59b01cdd896">
+                                    <th
+                                        id="PV[r"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        类别
+                                    </th>
+                                    <th
+                                        id="S]Qb"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 162px"
+                                    >
+                                        組別
+                                    </th>
+                                    <th
+                                        id="yqm?"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 125px"
+                                    >
+                                        时长限制
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8059-9977-e4ee67da33b1">
+                                    <td id="PV[r" class="">单/双/三人组</td>
+                                    <td id="S]Qb" class="" style="width: 162px">
+                                        幼儿组(2020及以后)<br />儿童组(2017-2019)<br />少年组(2014-2016<br />公开组(年龄不限)
+                                    </td>
+                                    <td id="yqm?" class="" style="width: 125px">
+                                        时长≤1分30秒<br />时长≤2分钟
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80b9-83e4-fef324715233">
+                                    <td id="PV[r" class="">
+                                        群舞组(四人及以上)
+                                    </td>
+                                    <td id="S]Qb" class="" style="width: 162px">
+                                        幼儿组(2020及以后)<br />儿童组(2017-2019)<br />少年组(2014-2016<br />公开组(年龄不限)
+                                    </td>
+                                    <td id="yqm?" class="" style="width: 125px">
+                                        时长≤2分钟<br /><br /><br />时长≤2分30秒
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <p id="37bfeac1-a409-80ac-831e-e5bb7674a583" class=""></p>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-807e-9980-f08f66ac3550" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-8005-8b5f-ca81231fecd2" class="">
+                        📏 器械规格标准
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <p id="37bfeac1-a409-804e-813d-f1a26339e104" class="">
+                        赛事赛前将进行统一核验，使用不合规器械将直接扣除 0.5
+                        分。
+                    </p>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-808c-84a2-e9779a89e3c4"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-801b-b1a8-f7ee07bd1136">
+                                    <th
+                                        id="S`&gt;{"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        器材
+                                    </th>
+                                    <th
+                                        id="AO`u"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 215.421875px"
+                                    >
+                                        🔹少年器械标准<br />(2010.1.1
+                                        及以后出生)
+                                    </th>
+                                    <th
+                                        id="Wixt"
+                                        class="simple-table-header-color simple-table-header"
+                                        style="width: 276.1171875px"
+                                    >
+                                        🔸成年器械标准<br />(2009.12.31
+                                        及以前出生)
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8046-ba65-deab18abf187">
+                                    <td id="S`&gt;{" class="">圈 (Hoops)</td>
+                                    <td
+                                        id="AO`u"
+                                        class=""
+                                        style="width: 215.421875px"
+                                    >
+                                        内圈直径 60-80cm <br />(误差≤1cm)
+                                    </td>
+                                    <td
+                                        id="Wixt"
+                                        class=""
+                                        style="width: 276.1171875px"
+                                    >
+                                        内圈直径 80-90cm, 重量≥300g
+                                        <br />(误差≤1cm)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-801e-bd30-efef14a270b2">
+                                    <td id="S`&gt;{" class="">球 (Ball)</td>
+                                    <td
+                                        id="AO`u"
+                                        class=""
+                                        style="width: 215.421875px"
+                                    >
+                                        直径 15-18cm, 重≥150g
+                                    </td>
+                                    <td
+                                        id="Wixt"
+                                        class=""
+                                        style="width: 276.1171875px"
+                                    >
+                                        直径 18-20cm, 重≥400g
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80be-a7ce-cba3c32d8028">
+                                    <td id="S`&gt;{" class="">棒 (Clubs)</td>
+                                    <td
+                                        id="AO`u"
+                                        class=""
+                                        style="width: 215.421875px"
+                                    >
+                                        单支 35-50cm, 重≥150g
+                                    </td>
+                                    <td
+                                        id="Wixt"
+                                        class=""
+                                        style="width: 276.1171875px"
+                                    >
+                                        单支 40-50cm, 重≥150g
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-8018-abf8-eb8fa3c1787d">
+                                    <td id="S`&gt;{" class="">带 (Ribbon)</td>
+                                    <td
+                                        id="AO`u"
+                                        class=""
+                                        style="width: 215.421875px"
+                                    >
+                                        ≥5m, 重 25-30g<br />(低龄AB 组≥4m)<br />
+                                    </td>
+                                    <td
+                                        id="Wixt"
+                                        class=""
+                                        style="width: 276.1171875px"
+                                    >
+                                        ≥6m, 重≥35g
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-8071-8822-ebb6f1788269" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-80a8-a5c5-e5c792c41da6" class="">
+                        🏆 奖项设置
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-806c-96e8-e8501fa76f49" class="">
+                        艺术体操组别
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8000-8ee3-f699d8f0b558"
+                        class="numbered-list"
+                        start="1"
+                    >
+                        <li>
+                            个人单项：每个项目设冠、亚、季军及4-8名，颁发专属奖牌+官方奖状；
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80f6-820c-f13fe76975ba"
+                        class="numbered-list"
+                        start="2"
+                    >
+                        <li>
+                            个人全能：各年龄组别设冠、亚、季军及4-8名；<br />三甲选手颁发定制奖杯+奖状，48名颁
+                            发奖牌+奖状；
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8074-a9ae-ff2150632ff4"
+                        class="numbered-list"
+                        start="3"
+                    >
+                        <li>
+                            集体项目：每个项目设冠、亚、季军及48名；每位获奖队员颁发奖牌+奖状，获奖参赛
+                            单位颁发集体奖杯一座。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80fb-8182-c3bd10f8bf5b" class="">
+                        艺术体操舞蹈组别
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-8002-9795-c153b219a582"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            设置冠、亚、季军及4-8名，获奖选手每人颁发奖牌+奖状，获奖单位颁发奖杯一座。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-8083-82ec-fdb4bb062cd7" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-8039-8002-eb437340d7b1" class="">
+                        🎫 出场与赛程安排
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8022-ad09-e56d4f7be5b2"
+                        class="numbered-list"
+                        start="1"
+                    >
+                        <li>抽签： 所有顺序由组委会公开随机抽签确定。</li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8003-a907-cd4a30354fd2"
+                        class="numbered-list"
+                        start="2"
+                    >
+                        <li>
+                            通知时间： 2026 年 7 月 30 日前发送至带队教练微信。
+                            <div style="display: contents" dir="auto">
+                                <ul
+                                    id="37bfeac1-a409-8031-9342-f182eb6c8c01"
+                                    class="bulleted-list"
+                                >
+                                    <li style="list-style-type: disc">
+                                        团队/集体选手 ➔ 由教练统一通知。
+                                    </li>
+                                </ul>
+                            </div>
+                            <div style="display: contents" dir="auto">
+                                <ul
+                                    id="37bfeac1-a409-8064-806b-ccb3c12543e5"
+                                    class="bulleted-list"
+                                >
+                                    <li style="list-style-type: disc">
+                                        个人参赛者 ➔
+                                        直接发送至报名表预留联络方式。
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-800c-b85b-e1a4c44222d3"
+                        class="numbered-list"
+                        start="3"
+                    >
+                        <li>锁定： 报名资料提交后，不得修改。</li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-807b-8a87-ed285b1878b7" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-80aa-b9cf-d7a0c6e15e18" class="">
+                        ⚖️ 赛场规则与特殊情况
+                    </h2>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8080-b4d5-d384273a4bdc" class="">
+                        ✍️ 签到检录
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80ca-b732-c8f49fbab73f"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            所有参赛选手须按规定时间到场签到检录。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-803e-9dd2-fcd1d2002e29"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            迟到超过 15 分钟者，自动取消本场次参赛资格。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-8050-ab57-c0a47e50ab3d"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            所有参赛队伍需提前报备带队教练及领队信息，无报备人员不可进入比赛内场。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80a6-aade-e9a116373f30" class="">
+                        👗 着装规范
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-8083-aa2e-c20e6e2634ae"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            参赛选手需统一穿着专业体操服。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-809a-a8b0-c395ab1e704f"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            赛场内禁止佩戴尖锐饰品、首饰。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80d8-be37-ef6b4388f966"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            发型符合艺术体操赛事规范。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-80c3-b445-ee1452504c4c" class="">
+                        🛡️ 保险与免责声明
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-808c-a167-f6d358df4e3a"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            组委会统一为全部参赛者购买人身意外险。保险理赔按照保险公司相关规定执行，保险外范畴，因组委会管理过失造成的损伤，组委会依法承担责任；<br />因选手自身健康问题、违规操作导致的意外，全部责任由选手自行承担。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-805e-894f-c9594d76e0e0"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            场地损坏： 参赛人员若损坏比赛场地及配套设施，组委会有权追究全额赔偿。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ul
+                        id="37bfeac1-a409-80dc-9f4b-ef4fe948b7b6"
+                        class="bulleted-list"
+                    >
+                        <li style="list-style-type: disc">
+                            不可抗力： 若因不可抗力因素(政府管控、场地变更、
+                            自然灾害、公共卫生事件、政策调整等)导致无
+                            法线下举办赛事，组委会有权调整为线上赛或其他赛事形式，所有已缴报名费均不予退还。
+                        </li>
+                    </ul>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <hr id="37bfeac1-a409-80b3-ac95-f7ba935dabdb" />
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h2 id="37bfeac1-a409-8002-b68f-f18b4c018cb8" class="">
+                        📞 联络方式与官方声明
+                    </h2>
+                </div>
+                <div style="display: contents" dir="ltr">
+                    <table
+                        id="37bfeac1-a409-80c0-9c37-cfd143549cca"
+                        class="simple-table"
+                    >
+                        <thead class="simple-table-header">
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-803c-a777-e289c3210370">
+                                    <th
+                                        id="ytnX"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        渠道
+                                    </th>
+                                    <th
+                                        id="{WHU"
+                                        class="simple-table-header-color simple-table-header"
+                                    >
+                                        联系方式/地址
+                                    </th>
+                                </tr>
+                            </div>
+                        </thead>
+                        <tbody>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80c3-98db-f86823c60ac0">
+                                    <td id="ytnX" class="">官方邮箱</td>
+                                    <td id="{WHU" class="">
+                                        <code>info@sandragroup.org</code
+                                        > (用于音乐提交)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-80fb-983a-c095bb430f4e">
+                                    <td id="ytnX" class="">赛事微信</td>
+                                    <td id="{WHU" class="">
+                                        +8613509008801 (张老师)
+                                    </td>
+                                </tr>
+                            </div>
+                            <div style="display: contents" dir="ltr">
+                                <tr id="37bfeac1-a409-803f-884f-e4043a9a9348">
+                                    <td id="ytnX" class="">
+                                        WhatsApp<br />(境外专用)
+                                    </td>
+                                    <td id="{WHU" class="">
+                                        +85252720135 (Miss Stella) /
+                                        +85251831874
+                                    </td>
+                                </tr>
+                            </div>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-8038-ab40-ece8dbea6cbc" class="">
+                        🪧参賽生活服務指南
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <p id="37bfeac1-a409-802e-8d0a-d6c4bb346b3b" class="">
+                        組委會可為外地参賽者提供住宿推薦、親子旅遊路線規劃及口岸/機場接送等便利服務。具體方案及收費標準，請查閱隨報名確認發送的《参賽生活服務指南》,或向賽事微信專員豁詢
+                        。
+                    </p>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <h3 id="37bfeac1-a409-805f-89d7-e40b76ab13e5" class="">
+                        📢 赛事备注 (Terms &amp; Conditions)
+                    </h3>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80a6-a297-f7af7584016a"
+                        class="numbered-list"
+                        start="1"
+                    >
+                        <li>
+                            名单公示： 参赛名单将在官方公众号及官网公示，不单独逐一通知。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-806d-aa31-ed6a3d74df03"
+                        class="numbered-list"
+                        start="2"
+                    >
+                        <li>
+                            出场顺序、比赛时间一经确定，不接受任何更改申请。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-806d-9eb7-c0fc5a8a7148"
+                        class="numbered-list"
+                        start="3"
+                    >
+                        <li>
+                            组委会可根据实际报名人数、年龄分布，合理调整选手参赛组别，所有参赛者须无条件配
+                            合，不得提出异议。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80df-a87f-f17c5db201a6"
+                        class="numbered-list"
+                        start="4"
+                    >
+                        <li>
+                            赛事照片、视频等影像资料，组委会可用于官方宣传推广，参赛即视为默认同意该条款。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-80cb-a630-ce16e5490fb4"
+                        class="numbered-list"
+                        start="5"
+                    >
+                        <li>
+                            选购照片及视频等增值服务的参赛者，组委会将于赛后15个工作日内，通过微信或网盘
+                            发送电子文件。现场拍摄受场地条件限制，无法保证每位选手镜头数量完全一致，素材成品不予退款。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-806b-9178-f8798642e8c5"
+                        class="numbered-list"
+                        start="6"
+                    >
+                        <li>
+                            所有参赛队伍报名缴费后，即代表自愿熟知并遵守本赛事全部章程规定。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <ol
+                        type="1"
+                        id="37bfeac1-a409-8090-98a1-d80f9f5d9861"
+                        class="numbered-list"
+                        start="7"
+                    >
+                        <li>
+                            组委会拥有本章程最终解释权，可根据实际情况合理修订，修订内容将在官方渠道提前公示。
+                        </li>
+                    </ol>
+                </div>
+                <div style="display: contents" dir="auto">
+                    <blockquote
+                        id="37bfeac1-a409-807f-87ef-d7da8da230dd"
+                        class=""
+                    >
+                        版本日期： 2026 年 5 月 <em
+                            >注：本文档由 2026
+                            粤港澳大湾区国际艺术体操邀请赛组委会发布</em
+                        >
+                    </blockquote>
+                </div>
+            </div>
+        </article>
+        <span class="sans" style="font-size: 14px; padding-top: 2em"></span>
+    </body>
 </html>
